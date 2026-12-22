@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Expense Tracker</h1>
+    <form id="expense-form">
+      <label>Description <input name="description" required></label>
+      <label>Amount <input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category" required></select>
+      </div>
+      <button type="submit">Add expense</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section aria-labelledby="expenses-heading">
+      <h2 id="expenses-heading">Expenses</h2>
+      <div class="summary">
+        <div class="field">
+          <label for="filter">Filter by category</label>
+          <select id="filter"><option value="">All categories</option></select>
+        </div>
+        <p>Total <output id="total" aria-live="polite">0.00</output></p>
+      </div>
+      <p id="empty">No expenses to show.</p>
+      <ul id="expenses"></ul>
+    </section>
+  </main>
+</body>
+</html>
